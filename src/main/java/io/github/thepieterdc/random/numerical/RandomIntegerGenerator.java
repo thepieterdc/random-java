@@ -18,7 +18,7 @@ import java.util.stream.Collectors;
 public class RandomIntegerGenerator extends AbstractRandomGenerator<Integer> {
 	private final int lowerBound;
 	private final int upperBound;
-	
+
 	/**
 	 * RandomIntegerGenerator constructor.
 	 *
@@ -32,7 +32,7 @@ public class RandomIntegerGenerator extends AbstractRandomGenerator<Integer> {
 		this.lowerBound = lower;
 		this.upperBound = upper + (upper == Integer.MAX_VALUE ? 0 : 1);
 	}
-	
+
 	/**
 	 * Creates a random integer generator instance that generates integers in
 	 * the interval [lower, Integer.MAX_VALUE].
@@ -43,7 +43,7 @@ public class RandomIntegerGenerator extends AbstractRandomGenerator<Integer> {
 	public static RandomIntegerGenerator above(final int lower) {
 		return new RandomIntegerGenerator(lower, Integer.MAX_VALUE);
 	}
-	
+
 	/**
 	 * Creates a random integer generator instance that generates integers in
 	 * the interval [Integer.MIN_VALUE, upper].
@@ -54,7 +54,7 @@ public class RandomIntegerGenerator extends AbstractRandomGenerator<Integer> {
 	public static RandomIntegerGenerator below(final int upper) {
 		return new RandomIntegerGenerator(Integer.MIN_VALUE, upper);
 	}
-	
+
 	/**
 	 * Creates a random integer generator instance that generates integers in
 	 * the interval [lower, upper].
@@ -66,7 +66,7 @@ public class RandomIntegerGenerator extends AbstractRandomGenerator<Integer> {
 	public static RandomIntegerGenerator between(final int lower, final int upper) {
 		return new RandomIntegerGenerator(lower, upper);
 	}
-	
+
 	/**
 	 * Creates a random integer generator instance that generates integers in
 	 * the interval [0, upper].
@@ -77,7 +77,7 @@ public class RandomIntegerGenerator extends AbstractRandomGenerator<Integer> {
 	public static RandomIntegerGenerator positiveBelow(final int upper) {
 		return new RandomIntegerGenerator(0, upper);
 	}
-	
+
 	/**
 	 * Creates a random integer generator instance that generates integers in
 	 * the interval [0, Integer.MAX_VALUE].
@@ -87,21 +87,21 @@ public class RandomIntegerGenerator extends AbstractRandomGenerator<Integer> {
 	public static RandomIntegerGenerator positive() {
 		return RandomIntegerGenerator.above(0);
 	}
-	
+
 	@Override
 	public Integer generate() {
 		return this.generate(1, 1).stream()
 			.findFirst()
 			.orElse(this.lowerBound);
 	}
-	
+
 	@Override
 	public Collection<Integer> generate(final int amount, final int maxTries) {
 		return this.rng.ints(amount, this.lowerBound, this.upperBound)
 			.boxed()
 			.collect(Collectors.toList());
 	}
-	
+
 	@Override
 	public long getCapacity() {
 		return this.upperBound - this.lowerBound;

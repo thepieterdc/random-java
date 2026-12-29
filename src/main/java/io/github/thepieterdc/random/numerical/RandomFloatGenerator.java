@@ -17,7 +17,7 @@ public class RandomFloatGenerator extends AbstractRandomGenerator<Float> {
 	public Float generate() {
 		return this.rng.nextFloat();
 	}
-	
+
 	@Override
 	public long getCapacity() {
 		return Long.MAX_VALUE;

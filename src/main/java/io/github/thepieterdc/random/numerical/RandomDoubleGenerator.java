@@ -14,10 +14,10 @@ import io.github.thepieterdc.random.AbstractRandomGenerator;
  */
 public class RandomDoubleGenerator extends AbstractRandomGenerator<Double> {
 	private static final double EPS = 0.00000000000000001;
-	
+
 	private final double lowerBound;
 	private final double upperBound;
-	
+
 	/**
 	 * RandomDoubleGenerator constructor.
 	 *
@@ -31,7 +31,7 @@ public class RandomDoubleGenerator extends AbstractRandomGenerator<Double> {
 		this.lowerBound = lower;
 		this.upperBound = upper + (Math.abs(Double.MAX_VALUE - upper) < EPS ? 0 : EPS);
 	}
-	
+
 	/**
 	 * Creates a random double generator instance that generates doubles in
 	 * the interval [lower, Double.MAX_VALUE].
@@ -42,7 +42,7 @@ public class RandomDoubleGenerator extends AbstractRandomGenerator<Double> {
 	public static RandomDoubleGenerator above(final double lower) {
 		return new RandomDoubleGenerator(lower, Double.MAX_VALUE);
 	}
-	
+
 	/**
 	 * Creates a random double generator instance that generates doubles in
 	 * the interval [Double.MIN_VALUE, upper].
@@ -53,7 +53,7 @@ public class RandomDoubleGenerator extends AbstractRandomGenerator<Double> {
 	public static RandomDoubleGenerator below(final double upper) {
 		return new RandomDoubleGenerator(Double.MIN_VALUE, upper);
 	}
-	
+
 	/**
 	 * Creates a random double generator instance that generates doubles in
 	 * the interval [lower, upper].
@@ -65,7 +65,7 @@ public class RandomDoubleGenerator extends AbstractRandomGenerator<Double> {
 	public static RandomDoubleGenerator between(final double lower, final double upper) {
 		return new RandomDoubleGenerator(lower, upper);
 	}
-	
+
 	/**
 	 * Creates a random double generator instance that generates doubles in
 	 * the interval [0, upper].
@@ -76,13 +76,13 @@ public class RandomDoubleGenerator extends AbstractRandomGenerator<Double> {
 	public static RandomDoubleGenerator positiveBelow(final double upper) {
 		return new RandomDoubleGenerator(0, upper);
 	}
-	
+
 	@Override
 	public Double generate() {
 		return this.lowerBound +
 			(this.rng.nextDouble() * (this.upperBound - this.lowerBound));
 	}
-	
+
 	@Override
 	public long getCapacity() {
 		return Long.MAX_VALUE;
