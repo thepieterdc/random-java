@@ -12,7 +12,7 @@ package io.github.thepieterdc.random.textual.letter;
  */
 public class RandomUppercaseLetterGenerator extends AbstractRandomLetterGenerator {
 	public static final String ALPHA_UPPER = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
-	
+
 	/**
 	 * RandomUppercaseLetterGenerator constructor.
 	 */

@@ -22,7 +22,7 @@ public class RandomStringGenerator extends AbstractRandomGenerator<String> {
 	private static final String ALPHA = ALPHA_UPPER + ALPHA_LOWER;
 	private static final int ALPHA_LENGTH = ALPHA.length();
 	private final int length;
-	
+
 	/**
 	 * RandomStringGenerator constructor.
 	 *
@@ -31,7 +31,7 @@ public class RandomStringGenerator extends AbstractRandomGenerator<String> {
 	public RandomStringGenerator(final int length) {
 		this.length = length;
 	}
-	
+
 	@Override
 	public String generate() {
 		return IntStream.range(0, this.length)
@@ -39,7 +39,7 @@ public class RandomStringGenerator extends AbstractRandomGenerator<String> {
 			.mapToObj(i -> String.valueOf(ALPHA.charAt(i)))
 			.collect(Collectors.joining());
 	}
-	
+
 	@Override
 	public long getCapacity() {
 		return ALPHA_LENGTH * this.length;

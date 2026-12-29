@@ -12,7 +12,7 @@ package io.github.thepieterdc.random.textual.letter;
  */
 public class RandomLowercaseLetterGenerator extends AbstractRandomLetterGenerator {
 	public static final String ALPHA_LOWER = "abcdefghijklmnopqrstuvwxyz";
-	
+
 	/**
 	 * RandomLowercaseLetterGenerator constructor.
 	 */

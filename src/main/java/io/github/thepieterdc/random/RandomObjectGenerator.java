@@ -15,7 +15,7 @@ import java.util.function.Supplier;
 public class RandomObjectGenerator<T> extends AbstractRandomGenerator<T> {
 	private final long capacity;
 	private final Supplier<T> generator;
-	
+
 	/**
 	 * RandomObjectGenerator constructor. A capacity of Long.MAX_VALUE is
 	 * assumed.
@@ -25,7 +25,7 @@ public class RandomObjectGenerator<T> extends AbstractRandomGenerator<T> {
 	public RandomObjectGenerator(final Supplier<T> generator) {
 		this(Long.MAX_VALUE, generator);
 	}
-	
+
 	/**
 	 * RandomObjectGenerator constructor.
 	 *
@@ -37,11 +37,11 @@ public class RandomObjectGenerator<T> extends AbstractRandomGenerator<T> {
 		this.capacity = capacity;
 		this.generator = generator;
 	}
-	
+
 	public T generate() {
 		return this.generator.get();
 	}
-	
+
 	@Override
 	public long getCapacity() {
 		return this.capacity;
